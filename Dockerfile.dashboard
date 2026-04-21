@@ -1,0 +1,19 @@
+FROM ros:humble-ros-base
+
+WORKDIR /app
+
+# Install dependencies for the dashboard
+RUN apt-get update && apt-get install -y \
+    python3-pip \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip3 install fastapi uvicorn
+
+# Copy the workspace content needed for the bridge (msgs, etc.)
+# We'll assume the user mounts the workspace, but we need the environment setup.
+
+COPY g1_dashboard/backend /app
+
+# The entrypoint will source ROS 2
+ENTRYPOINT ["/ros_entrypoint.sh"]
+CMD ["python3", "main.py"]

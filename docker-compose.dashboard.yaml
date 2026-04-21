@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  dashboard-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    network_mode: host
+    privileged: true
+    environment:
+      - RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+      - CYCLONEDDS_URI=file:///cyclonedds.xml
+    volumes:
+      - ./cyclonedds_laptop.xml:/cyclonedds.xml
+      - ./g1_dashboard/backend:/app
+    command: python3 main.py
+
+  dashboard-frontend:
+    image: node:18-alpine
+    working_dir: /app
+    volumes:
+      - ./g1_dashboard/frontend:/app
+    ports:
+      - "3000:3000"
+    command: sh -c "npm install && npm run dev -- --host"
