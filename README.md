@@ -4,11 +4,27 @@ A comprehensive software stack for the Unitree G1 humanoid robot, featuring a di
 
 ![System Architecture](./docs/images/architecture.png)
 
-## 🏗️ System Architecture
-This project uses a distributed ROS 2 Humble architecture:
-- **Robot (arm64)**: Runs high-frequency state bridges and robot state publishers.
-- **Laptop (x86_64)**: Runs high-fidelity RViz2 visualization and the custom Dashboard.
-- **Communication**: CycloneDDS over a private 192.168.123.x subnet.
+## 🏗️ High-Level Architecture
+
+This project implements a distributed control and visualization pipeline for the Unitree G1 robot.
+
+![System Architecture](./docs/images/architecture.png)
+
+### 🤖 1. Robot Side (arm64 - 192.168.123.164)
+The robot's onboard system (running in a `theconstructai/g1_description` container) handles the physical interface and state broadcasting:
+- **G1 Hardware**: Collects raw data from joint encoders and IMU.
+- **LowState Bridge**: Translates Unitree SDK messages into standard ROS 2 messages.
+- **Robot State Publisher**: Processes the URDF to broadcast the `/tf` tree and `/joint_states`.
+
+### 💻 2. Laptop Side (x86_64 - 192.168.123.100)
+The visualizer and dashboard run locally on your laptop:
+- **RViz2**: Visualizes the robot model and TF frames.
+- **unitree_description**: Provides high-fidelity local meshes for rendering.
+- **Docker Compose**: Orchestrates the visualization environment and the new [G1 Monitoring Dashboard](./G1_DASHBOARD_GUIDE.md).
+
+### 🌐 3. Networking & Control
+- **Transport**: Uses **CycloneDDS** over a private `192.168.123.x` subnet.
+- **Remote Controller**: Physical control via the standard sequence (`L2+B` -> `L2+UP` -> `R2+A`).
 
 ## 🚀 Quick Start
 
