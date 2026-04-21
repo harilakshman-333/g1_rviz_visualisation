@@ -1,0 +1,21 @@
+services:
+  viz:
+    build:
+      context: .
+      dockerfile: g1_description/docker/Dockerfile.laptop
+    container_name: g1_viz
+    network_mode: host
+    privileged: true
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+      - CYCLONEDDS_URI=file:///ros2_ws/cyclonedds.xml
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - ~/.Xauthority:/root/.Xauthority:ro
+      - ./cyclonedds_laptop.xml:/ros2_ws/cyclonedds.xml
+      - ./g1_description/g1_description/launch/display.launch.py:/ros2_ws/install/g1_description/share/g1_description/launch/display.launch.py
+      - ./g1_description/rviz:/ros2_ws/install/g1_description/share/g1_description/rviz
+    command: ros2 launch g1_description display.launch.py
+    restart: always
