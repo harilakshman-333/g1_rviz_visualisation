@@ -9,13 +9,13 @@ This project implements a distributed control and visualization pipeline for the
 
 ![System Architecture](./docs/images/architecture.png)
 
-### 🤖 1. Robot Side (arm64 - 192.168.123.164)
+### 🤖 1. Robot Side (arm64 - 192.168.123.xxx)
 The robot's onboard system (running in a `theconstructai/g1_description` container) handles the physical interface and state broadcasting:
 - **G1 Hardware**: Collects raw data from joint encoders and IMU.
 - **LowState Bridge**: Translates Unitree SDK messages into standard ROS 2 messages.
 - **Robot State Publisher**: Processes the URDF to broadcast the `/tf` tree and `/joint_states`.
 
-### 💻 2. Laptop Side (x86_64 - 192.168.123.100)
+### 💻 2. Laptop Side (x86_64 - 192.168.123.xxx)
 The visualizer and dashboard run locally on your laptop:
 - **RViz2**: Visualizes the robot model and TF frames.
 - **unitree_description**: Provides high-fidelity local meshes for rendering.
