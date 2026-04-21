@@ -2,7 +2,6 @@
 
 A comprehensive software stack for the Unitree G1 humanoid robot, featuring a distributed ROS 2 architecture for teleoperation, visualization, and real-time monitoring.
 
-![System Architecture](./docs/images/architecture.png)
 
 ## 🏗️ High-Level Architecture
 
