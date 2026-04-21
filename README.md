@@ -26,6 +26,18 @@ The visualizer and dashboard run locally on your laptop:
 - **Transport**: Uses **CycloneDDS** over a private `192.168.123.x` subnet.
 - **Remote Controller**: Physical control via the standard sequence (`L2+B` -> `L2+UP` -> `R2+A`).
 
+## 🔄 Low-Level Data Flow
+
+![Data Flow](./docs/images/data_flow.png)
+
+This diagram illustrates the end-to-end data pipeline from the physical hardware to the 3D visualization:
+
+1.  **Bridging**: The `lowstate_jointstate_bridge` (located in `g1_description/scripts/`) subscribes to the Unitree SDK's LowState C++ struct and publishes standard `sensor_msgs/JointState` messages.
+2.  **DDS Orchestration**: `cyclonedds_robot.xml` and `cyclonedds_laptop.xml` configure the DDS participants to bind to specific network interfaces (eth0 for robot, NIC for laptop) to ensure discovery on the 192.168.123.x subnet.
+3.  **Visualization Pipeline**:
+    *   **Topics Published**: `/joint_states`, `/tf`, `/tf_static`, `/robot_description`.
+    *   **Rendering**: RViz2 receives these topics and uses local meshes from `unitree_description` to render the live 3-D visualization with `pelvis` as the fixed frame.
+
 ## 🚀 Quick Start
 
 ### 1. Robot Setup
