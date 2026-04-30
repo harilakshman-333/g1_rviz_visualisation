@@ -60,4 +60,26 @@ Access the dashboard at [http://localhost:3000](http://localhost:3000).
 - `unitree_description/`: High-fidelity meshes for the G1 robot.
 
 ---
+
+## 📡 WebRTC Implementation for G1 Remote Control
+
+This project leverages a modern WebRTC-based approach for secure, real-time remote control and telemetry of the Unitree G1 robot (firmware ≥1.5.1). The implementation and protocol details are based on the excellent reverse engineering and open-source work in the [legion1581/unitree_go2_ui](https://github.com/legion1581/unitree_go2_ui/tree/feat/g1_support) repository.
+
+**Key points:**
+- After binding your G1 robot to your Unitree account, you obtain a unique 16-byte key (via Bluetooth V3 protocol).
+- This key is required for:
+    - Secure WebRTC connections (data2=3 authentication step)
+    - Secure Bluetooth (BLE) communication and configuration
+- The key is fetched once and cached for future sessions.
+- The WebRTC channel is used for:
+    - Real-time video, telemetry, and remote control
+    - Relaying BLE remote/gamepad inputs to the robot
+
+**Reference:**
+- Protocol and implementation details: [unitree_go2_ui (feat/g1_support branch)](https://github.com/legion1581/unitree_go2_ui/tree/feat/g1_support)
+- Protocol docs: [bluetooth-v3.md](https://github.com/legion1581/unitree_go2_ui/blob/feat/g1_support/docs/bluetooth-v3.md), [remote-control.md](https://github.com/legion1581/unitree_go2_ui/blob/feat/g1_support/docs/remote-control.md)
+
+This integration ensures compatibility with the latest G1 firmware and provides a secure, modern remote operation experience.
+
+---
 For detailed deployment instructions, see the [G1 SETUP GUIDE](./G1_SETUP_GUIDE.md).
