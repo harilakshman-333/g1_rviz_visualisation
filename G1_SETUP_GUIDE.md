@@ -83,3 +83,17 @@ docker compose -f docker-compose.laptop.yaml up
 | **Motion/Stand Mode** | `R2 + A` |
 | **Toggle Walk Mode** | `START` |
 | **Debug Mode** | `L2 + R2` |
+
+---
+
+## 7. Teardown / Cleanup
+To stop the services and release the robot's resources, follow these steps:
+
+### Stop the Robot Containers (via SSH):
+```bash
+sudo docker stop lowstate_bridge robot_state_publisher
+sudo docker rm lowstate_bridge robot_state_publisher
+```
+
+### Stop the Laptop Visualization:
+Simply press **`Ctrl + C`** in the terminal where the `docker compose` command is running.
